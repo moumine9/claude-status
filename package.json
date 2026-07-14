@@ -1,0 +1,11 @@
+{
+  "name": "claude-status",
+  "version": "0.1.0",
+  "description": "Statusline and /claude-status command showing live Claude service status from status.claude.com",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

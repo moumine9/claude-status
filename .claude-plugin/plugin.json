@@ -1,0 +1,14 @@
+{
+  "name": "claude-status",
+  "description": "Statusline and /claude-status command showing live Claude service status from status.claude.com",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abdoul Moumine"
+  },
+  "commands": [
+    "./commands/status.md",
+    "./commands/setup.md"
+  ],
+  "license": "MIT",
+  "keywords": ["statusline", "status", "claude", "monitoring", "anthropic"]
+}

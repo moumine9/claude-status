@@ -1,0 +1,13 @@
+{
+  "name": "claude-status",
+  "owner": {
+    "name": "Abdoul Moumine"
+  },
+  "plugins": [
+    {
+      "name": "claude-status",
+      "source": "./",
+      "description": "Statusline and /claude-status command showing live Claude service status from status.claude.com"
+    }
+  ]
+}
