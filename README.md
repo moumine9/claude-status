@@ -5,6 +5,8 @@ A Claude Code plugin that shows the live status of Anthropic's Claude services
 statusline, plus an on-demand `/claude-status:status` command for the full
 picture.
 
+![claude-status preview](assets/preview.svg)
+
 ## Install
 
 ```
