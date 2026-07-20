@@ -64,15 +64,22 @@ function normalizeModelName(name) {
   return name.toLowerCase().replace(/claude/g, '').replace(/[^a-z0-9]/g, '');
 }
 
+// Only incidents that actually affect the Claude API component are about
+// model-serving quality (errors, latency, availability). Other incidents
+// can still mention a model by name — e.g. a Claude Code billing prompt
+// bug — without that model's responses being degraded in any way, so those
+// are excluded to avoid flagging an unrelated model as having issues.
 function findIncidentAffectingModel(incidents, modelName) {
   if (!modelName) {
     return null;
   }
   const normalizedModel = normalizeModelName(modelName);
-  return incidents.find((incident) =>
-    extractMentionedModels(incident.name).some(
-      (mentioned) => normalizeModelName(mentioned) === normalizedModel
-    )
+  return incidents.find(
+    (incident) =>
+      incident.components?.some((component) => component.name.startsWith('Claude API')) &&
+      extractMentionedModels(incident.name).some(
+        (mentioned) => normalizeModelName(mentioned) === normalizedModel
+      )
   );
 }
 
@@ -93,21 +100,21 @@ const modelIncident = findIncidentAffectingModel(result.incidents, modelName);
 const parts = watchedComponents.map((component) => {
   const shortName = component.name.replace(/\s*\(.+\)$/, '');
   const symbol = statusSymbol(component.status);
-
-  let modelSuffix = '';
-  if (component.name.startsWith('Claude API') && modelName) {
-    if (modelIncident) {
-      // The circle emoji already carries the severity color, but the model
-      // name itself is plain text, so it still gets an ANSI color to match.
-      const coloredModelName = colorByImpact(modelIncident.impact, modelName);
-      modelSuffix = ` (${coloredModelName} ${incidentSymbol(modelIncident.impact)})`;
-    } else {
-      modelSuffix = ` (${modelName})`;
-    }
-  }
-
-  return `${shortName} ${symbol}${modelSuffix}`;
+  return `${shortName} ${symbol}`;
 });
+
+// Shown regardless of which services the user chose to watch — this is
+// about the model actually running the current session, not a component.
+if (modelName) {
+  if (modelIncident) {
+    // The circle emoji already carries the severity color, but the model
+    // name itself is plain text, so it still gets an ANSI color to match.
+    const coloredModelName = colorByImpact(modelIncident.impact, modelName);
+    parts.push(`${coloredModelName} ${incidentSymbol(modelIncident.impact)}`);
+  } else {
+    parts.push(`${modelName} ${statusSymbol('operational')}`);
+  }
+}
 
 // Claude's brand color (the terracotta/orange used in its logo and UI).
 const CLAUDE_ORANGE = '\x1b[38;2;218;119;86m';

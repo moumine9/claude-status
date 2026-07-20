@@ -17,7 +17,7 @@ const FETCH_TIMEOUT_MS = 3000;
 // API, Claude Code, ...) as any other incident. The model name only shows
 // up in the incident's title, e.g. "Elevated errors on Claude Haiku 4.5".
 // This regex pulls those mentions out so we can surface them anyway.
-const MODEL_NAME_PATTERN = /Claude\s+(?:Opus|Sonnet|Haiku|Fable)\s*[\d.]*/gi;
+const MODEL_NAME_PATTERN = /(?:Claude\s+)?\b(?:Opus|Sonnet|Haiku|Fable)\b\s*[\d.]*/gi;
 
 export function extractMentionedModels(incidentName) {
   return [...incidentName.matchAll(MODEL_NAME_PATTERN)].map((match) => match[0].trim());
