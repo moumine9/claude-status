@@ -40,6 +40,14 @@ showing nothing.
 
 Requires Node.js 22+ (uses the built-in `fetch` API — no dependencies).
 
+## Development
+
+```bash
+npm test
+```
+
+The tests use the built-in `node:test` runner and make no network calls.
+
 ## License
 
 MIT
