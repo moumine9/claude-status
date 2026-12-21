@@ -38,7 +38,7 @@ prompt) therefore never hammers the API or blocks on a slow network call. If
 the network is unreachable, the last cached result is reused instead of
 showing nothing.
 
-Requires Node.js 18+ (uses the built-in `fetch` API — no dependencies).
+Requires Node.js 22+ (uses the built-in `fetch` API — no dependencies).
 
 ## License
 
