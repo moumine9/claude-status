@@ -30,10 +30,13 @@ Then run `/claude-status:setup` once. It will:
 ## How it works
 
 `src/fetch-status.js` fetches `https://status.claude.com/api/v2/summary.json`
-and caches the result for 5 minutes in a temp file, so the statusline (which
-Claude Code re-runs on every prompt) never hammers the API or blocks on a
-slow network call. If the network is unreachable, the last cached result is
-reused instead of showing nothing.
+and the unresolved incidents, and caches the result for 90 seconds in
+`plugins/claude-status/cache.json` under your Claude config directory
+(`$CLAUDE_CONFIG_DIR`, or `~/.claude` when it is not set), next to the
+plugin's `config.json`. The statusline (which Claude Code re-runs on every
+prompt) therefore never hammers the API or blocks on a slow network call. If
+the network is unreachable, the last cached result is reused instead of
+showing nothing.
 
 Requires Node.js 18+ (uses the built-in `fetch` API — no dependencies).
 

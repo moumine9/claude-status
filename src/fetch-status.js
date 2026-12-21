@@ -2,13 +2,12 @@
 // Caching keeps the network call off the statusline hot path, which Claude Code
 // re-runs on every prompt render.
 
-import { readFile, writeFile } from 'node:fs/promises';
-import { homedir, tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { dirname, join } from 'node:path';
 
 const STATUS_API_URL = 'https://status.claude.com/api/v2/summary.json';
 const UNRESOLVED_INCIDENTS_API_URL = 'https://status.claude.com/api/v2/incidents/unresolved.json';
-const CACHE_PATH = join(tmpdir(), 'claude-status-cache.json');
 const CACHE_TTL_MS = 90 * 1000;
 const FETCH_TIMEOUT_MS = 3000;
 
@@ -67,9 +66,16 @@ export function claudeConfigDir() {
   return process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
 }
 
+// The cache sits next to the plugin's config.json, inside the user's own
+// Claude config directory. A fixed file in the shared temp directory could be
+// created first, or rewritten, by another account on the same machine.
+export function cachePath() {
+  return join(claudeConfigDir(), 'plugins', 'claude-status', 'cache.json');
+}
+
 async function readCache() {
   try {
-    const raw = await readFile(CACHE_PATH, 'utf8');
+    const raw = await readFile(cachePath(), 'utf8');
     return JSON.parse(raw);
   } catch {
     return null;
@@ -79,7 +85,8 @@ async function readCache() {
 async function writeCache(components, incidents) {
   const cache = { fetchedAt: Date.now(), components, incidents };
   try {
-    await writeFile(CACHE_PATH, JSON.stringify(cache), 'utf8');
+    await mkdir(dirname(cachePath()), { recursive: true });
+    await writeFile(cachePath(), JSON.stringify(cache), 'utf8');
   } catch {
     // Cache is a best-effort optimization; a failed write shouldn't break the caller.
   }
