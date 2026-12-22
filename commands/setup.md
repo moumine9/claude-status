@@ -28,7 +28,7 @@ Use the environment context values (`Platform:` and `Shell:`), not ad-hoc detect
    ```bash
    command -v node
    ```
-   If empty, tell the user Node.js (>=18) isn't on PATH for this shell. Suggest `winget install OpenJS.NodeJS.LTS` on Windows, or https://nodejs.org/ otherwise. Ask them to restart their shell and re-run `/claude-status:setup` afterward.
+   If empty, tell the user Node.js (>=22) isn't on PATH for this shell. Suggest `winget install OpenJS.NodeJS.LTS` on Windows, or https://nodejs.org/ otherwise. Ask them to restart their shell and re-run `/claude-status:setup` afterward.
 
 **Windows + PowerShell/cmd**:
 
@@ -117,4 +117,4 @@ Tell the user:
 If they report the statusline isn't showing after restart:
 1. Re-check `settings.json` has the correct `statusLine.command`.
 2. Run the generated command manually and check for errors: `{GENERATED_COMMAND} 2>&1`.
-3. Confirm `node --version` is >= 18 (the script uses the built-in `fetch` API, which requires it).
+3. Confirm `node --version` is >= 22 (the version `package.json` declares; the script also relies on the built-in `fetch` API).
